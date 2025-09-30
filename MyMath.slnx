@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Primitives/">
+    <Project Path="src/Primitives/MyMath.Primitives.csproj" />
+  </Folder>
+</Solution>
