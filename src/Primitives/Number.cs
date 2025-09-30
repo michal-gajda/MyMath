@@ -28,14 +28,12 @@ public sealed record class Number : INumber<Number>
 
     public Number(decimal value, int decimals, MidpointRounding rounding = default) : this(value)
     {
-        this.Type = value.GetType();
         this.Decimals = decimals;
         this.Rounding = rounding;
     }
 
     public Number(int value, MidpointRounding rounding = default) : this((decimal)value)
     {
-        this.Type = value.GetType();
         this.Rounding = rounding;
     }
 
@@ -588,12 +586,18 @@ public sealed record class Number : INumber<Number>
     // Arithmetic operators
     public static Number operator %(Number left, Number right)
     {
-        return new Number(left.Value % right.Value);
+        var result = left.Value % right.Value;
+        var decimals = Math.Max(left.Decimals, right.Decimals);
+        var rounding = left.Rounding != default ? left.Rounding : right.Rounding;
+        return new Number(result, decimals, rounding);
     }
 
     public static Number operator +(Number left, Number right)
     {
-        return new Number(left.Value + right.Value);
+        var result = left.Value + right.Value;
+        var decimals = Math.Max(left.Decimals, right.Decimals);
+        var rounding = left.Rounding != default ? left.Rounding : right.Rounding;
+        return new Number(result, decimals, rounding);
     }
 
     public static Number operator --(Number value)
@@ -603,7 +607,10 @@ public sealed record class Number : INumber<Number>
 
     public static Number operator /(Number left, Number right)
     {
-        return new Number(left.Value / right.Value);
+        var result = left.Value / right.Value;
+        var decimals = Math.Max(left.Decimals, right.Decimals);
+        var rounding = left.Rounding != default ? left.Rounding : right.Rounding;
+        return new Number(result, decimals, rounding);
     }
 
     public static Number operator ++(Number value)
@@ -613,12 +620,18 @@ public sealed record class Number : INumber<Number>
 
     public static Number operator *(Number left, Number right)
     {
-        return new Number(left.Value * right.Value);
+        var result = left.Value * right.Value;
+        var decimals = Math.Max(left.Decimals, right.Decimals);
+        var rounding = left.Rounding != default ? left.Rounding : right.Rounding;
+        return new Number(result, decimals, rounding);
     }
 
     public static Number operator -(Number left, Number right)
     {
-        return new Number(left.Value - right.Value);
+        var result = left.Value - right.Value;
+        var decimals = Math.Max(left.Decimals, right.Decimals);
+        var rounding = left.Rounding != default ? left.Rounding : right.Rounding;
+        return new Number(result, decimals, rounding);
     }
 
     public static Number operator -(Number value)

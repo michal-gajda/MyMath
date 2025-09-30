@@ -3,4 +3,8 @@
   <Folder Name="/src/Primitives/">
     <Project Path="src/Primitives/MyMath.Primitives.csproj" />
   </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Primitives.UnitTests/">
+    <Project Path="tests/Primitives.UnitTests/MyMath.Primitives.UnitTests.csproj" />
+  </Folder>
 </Solution>
